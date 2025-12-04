@@ -1,0 +1,18 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  In a real project, this file would import Tailwind:
+  @import 'tailwindcss/base';
+  @import 'tailwindcss/components';
+  @import 'tailwindcss/utilities';
+*/
+
+/* Custom global styles can be defined here */
+html { scroll-behavior: smooth; }
+
+/* Custom shadow class for mockups (defined here since it's used globally) */
+.shadow-3xl {
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
