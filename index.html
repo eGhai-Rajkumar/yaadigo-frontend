@@ -1,4 +1,4 @@
-<!doctype html>
+<!-- <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -10,4 +10,139 @@
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
+</html> -->
+
+<!-- Comment the coming soon page code below; Enable the above code when ready to launch the main site. -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YaadiGo - Coming Soon</title>
+    <!-- Load Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        :root {
+            --primary-green: #4CAF50;
+            --accent-red: #E53935;
+            --dark-bg: #1f2937;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6; /* Light gray background */
+        }
+        .text-yaadi-green { color: var(--primary-green); }
+        .bg-yaadi-green { background-color: var(--primary-green); }
+        .text-yaadi-red { color: var(--accent-red); }
+        .border-yaadi-red { border-color: var(--accent-red); }
+
+        /* Custom animation for the logo */
+        @keyframes bounce-up {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        .animate-logo:hover {
+            animation: bounce-up 0.5s ease-in-out infinite;
+        }
+
+        /* Countdown segment styling */
+        .countdown-segment {
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .countdown-segment:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+
+    <div class="max-w-4xl w-full bg-white rounded-3xl shadow-2xl p-8 md:p-16 text-center">
+
+        <!-- Logo (UPDATED TO USE IMAGE) -->
+        <div class="flex items-center justify-center mb-10 space-x-2 animate-logo">
+            <img 
+                src="/YaadiGo-Logo.png" 
+                alt="YaadiGo Logo: Your Travel Yaadi" 
+                class="h-36" 
+                onerror="this.src='https://placehold.co/150x50/F0F8FF/4CAF50?text=YaadiGo+Logo+Missing'"
+            >
+        </div>
+
+        <!-- Main Content -->
+        <h1 class="text-5xl md:text-6xl font-extrabold text-gray-900 leading-tight mb-4">
+            We are launching <span class="text-yaadi-green">Soon</span>!
+        </h1>
+        <p class="text-xl text-gray-600 mb-10 max-w-2xl mx-auto">
+            The next generation of Travel CRM and Booking Engine is currently under construction. Get ready to transform your travel business.
+        </p>
+
+        <!-- Countdown Timer -->
+        <div id="countdown-timer" class="flex justify-center space-x-4 md:space-x-8 mb-12">
+            <div class="countdown-segment bg-gray-100 p-4 md:p-6 rounded-xl w-24 md:w-32">
+                <div id="days" class="text-4xl md:text-5xl font-extrabold text-yaadi-red">00</div>
+                <div class="text-sm font-medium text-gray-500 mt-1">DAYS</div>
+            </div>
+            <div class="countdown-segment bg-gray-100 p-4 md:p-6 rounded-xl w-24 md:w-32">
+                <div id="hours" class="text-4xl md:text-5xl font-extrabold text-yaadi-red">00</div>
+                <div class="text-sm font-medium text-gray-500 mt-1">HOURS</div>
+            </div>
+            <div class="countdown-segment bg-gray-100 p-4 md:p-6 rounded-xl w-24 md:w-32">
+                <div id="minutes" class="text-4xl md:text-5xl font-extrabold text-yaadi-red">00</div>
+                <div class="text-sm font-medium text-gray-500 mt-1">MINUTES</div>
+            </div>
+            <div class="countdown-segment bg-gray-100 p-4 md:p-6 rounded-xl w-24 md:w-32">
+                <div id="seconds" class="text-4xl md:text-5xl font-extrabold text-yaadi-red">00</div>
+                <div class="text-sm font-medium text-gray-500 mt-1">SECONDS</div>
+            </div>
+        </div>
+
+        <!-- Placeholder for where the form used to be -->
+        <div class="max-w-lg mx-auto py-4">
+             <p class="text-lg text-gray-700 font-semibold">Join us soon!</p>
+        </div>
+
+        <!-- Social Links (Placeholder) -->
+        <div class="mt-12 text-gray-500 space-x-6 text-sm">
+            <span class="text-yaadi-green font-medium">&copy; 2025 YaadiGo</span>
+        </div>
+    </div>
+
+    <script>
+        // Set the launch date (e.g., 30 days from now)
+        const launchDate = new Date();
+        launchDate.setDate(launchDate.getDate() + 30); // Launch in 30 days
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = launchDate - now;
+
+            // Time calculations for days, hours, minutes and seconds
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // Display the result
+            document.getElementById("days").innerHTML = String(days).padStart(2, '0');
+            document.getElementById("hours").innerHTML = String(hours).padStart(2, '0');
+            document.getElementById("minutes").innerHTML = String(minutes).padStart(2, '0');
+            document.getElementById("seconds").innerHTML = String(seconds).padStart(2, '0');
+
+            // If the countdown is finished, write some text
+            if (distance < 0) {
+                clearInterval(countdownInterval);
+                document.getElementById("countdown-timer").innerHTML = "<p class='text-xl text-yaadi-red font-bold'>WE ARE LIVE!</p>";
+            }
+        }
+
+        // Update the countdown every 1 second
+        const countdownInterval = setInterval(updateCountdown, 1000);
+        updateCountdown(); // Call immediately to avoid initial delay
+        
+        // Removed the form submission and message logic as requested.
+    </script>
+</body>
 </html>
